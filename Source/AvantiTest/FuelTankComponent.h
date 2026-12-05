@@ -31,6 +31,12 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Fuel")
 	FOnFuelChanged OnFuelChanged;
 
+	UFUNCTION(BlueprintCallable, Category = "Fuel")
+	void Refuel();
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fuel", meta = (ClampMin = "0.0"))
+	float CapacityLiters = 10.0f;
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;

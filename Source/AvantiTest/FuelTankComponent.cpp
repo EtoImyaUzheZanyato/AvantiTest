@@ -34,17 +34,41 @@ float UFuelTankComponent::ConsumeFuel(float RequestedLiters)
 }
 
 
+void UFuelTankComponent::Refuel()
+{
+	if (CurrentFuelLiters == CapacityLiters)
+	{
+		return;
+	}
+
+	CurrentFuelLiters = CapacityLiters;
+	OnFuelChanged.Broadcast(CurrentFuelLiters);
+}
+
 // Called when the game starts
 void UFuelTankComponent::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (!FMath::IsFinite(CapacityLiters))
+	{
+		CapacityLiters = 10.0f;
+	}
 
 	if (!FMath::IsFinite(InitialFuelLiters))
 	{
 		InitialFuelLiters = 10.0f;
 	}
 
-	CurrentFuelLiters = FMath::Max(0.0f, InitialFuelLiters);
+	CapacityLiters = FMath::Max(0.0f, CapacityLiters);
+	InitialFuelLiters = FMath::Max(0.0f, InitialFuelLiters);
+	
+	if (InitialFuelLiters > CapacityLiters)
+	{
+		InitialFuelLiters = CapacityLiters;
+	}
+
+	CurrentFuelLiters = InitialFuelLiters;
 }
 
 
